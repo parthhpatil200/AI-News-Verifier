@@ -2,10 +2,8 @@ services:
   - type: web
     name: truthlens-backend
     runtime: python
-    # This installs your dependencies from the backend folder
-    buildCommand: pip install -r backend/requirements.txt
-    # This runs your specific entry file using gunicorn
-    startCommand: gunicorn --chdir backend api_server2:app
+    buildCommand: "pip install --upgrade pip && pip install -r backend/requirements.txt"
+    startCommand: "gunicorn --chdir backend api_server2:app"
     envVars:
       - key: PYTHON_VERSION
         value: 3.10
